@@ -11,6 +11,7 @@ WITH monthly_branch AS (
         ON f.date_key = d.date_key
     GROUP BY b.branch_name, d.month
 ),
+
 with_prev AS (
     SELECT
         branch_name,
@@ -22,13 +23,16 @@ with_prev AS (
         ) AS prev_month_revenue
     FROM monthly_branch
 )
+
 SELECT
     branch_name,
     month,
     total_revenue,
     prev_month_revenue,
     ROUND(
-        (total_revenue - prev_month_revenue) / NULLIF(prev_month_revenue, 0) * 100.0,
+        (total_revenue - prev_month_revenue)
+        / NULLIF(prev_month_revenue, 0)
+        * 100.0,
         2
     ) AS growth_pct
 FROM with_prev

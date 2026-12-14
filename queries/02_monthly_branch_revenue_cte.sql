@@ -14,6 +14,7 @@ WITH monthly_branch_sales AS (
         ON f.date_key = d.date_key
     GROUP BY b.branch_name, d.year, d.month
 )
+
 SELECT
     branch_name,
     year,

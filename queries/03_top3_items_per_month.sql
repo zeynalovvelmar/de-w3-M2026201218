@@ -14,6 +14,7 @@ WITH monthly_item_rev AS (
         ON f.item_sk = i.item_sk
     GROUP BY d.month, i.item_id, i.title, i.category
 ),
+
 ranked_items AS (
     SELECT
         month,
@@ -28,6 +29,7 @@ ranked_items AS (
         ) AS revenue_rank
     FROM monthly_item_rev
 )
+
 SELECT
     month,
     revenue_rank,

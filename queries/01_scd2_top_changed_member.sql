@@ -1,4 +1,4 @@
--- Tapşırıq 4: Ən çox dəyişiklik (versiya) olan üzvün bütün SCD Type 2 versiyaları
+-- Tapşırıq 4: Ən çox versiyası olan üzvün bütün SCD Type 2 versiyaları
 WITH version_counts AS (
     SELECT
         person_id,
@@ -6,10 +6,12 @@ WITH version_counts AS (
     FROM dim_person
     GROUP BY person_id
 ),
+
 max_versions AS (
     SELECT MAX(version_count) AS max_cnt
     FROM version_counts
 )
+
 SELECT
     p.person_sk,
     p.person_id,
