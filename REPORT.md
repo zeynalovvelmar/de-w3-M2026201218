@@ -9,7 +9,9 @@
 - **Fakt cədvəlinin dənəvərliyi (Grain):** `fact_visits` cədvəlində hər bir sətir müəyyən tarixdə, konkret filialda bir üzvün seçilmiş məşq üzrə qeydə alınmış bir ziyarət əməliyyatını (`event_id`) təmsil edir.
 
 ## 2. Ulduz Sxemi (`schema.sql`) və Cədvəl Sətir Sayları
-Əl ilə çəkilmiş sxem şəkli repozitoriyada saxlanılır; kodla ekvivalenti (Mermaid `erDiagram`):
+Ulduz sxeminin şəkli: ![Fitnes Klubu Ulduz Sxemi](star_schema.jpg)
+
+Kodla ekvivalenti (Mermaid `erDiagram`):
 
 ```mermaid
 erDiagram
